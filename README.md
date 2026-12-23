@@ -8,7 +8,7 @@
 
 Generate a branded QR code, download it as PNG or SVG, and check that it opens the exact URL you intended. QRKuest creates static codes with your content embedded directly. Every generated file must pass a digital scan before delivery.
 
-[**Get Your Free API Key**](https://rapidapi.com/BillionaireGiddyz/api/custom-qr-code-generator-with-logo-qrkuest1/pricing) · [**Explore QRKuest on RapidAPI**](https://rapidapi.com/BillionaireGiddyz/api/custom-qr-code-generator-with-logo-qrkuest1) · [**Browse the Developer Guide**](https://billionairegiddyz.github.io/qrkuest-examples/) · [**View Integration Examples**](examples/README.md)
+[**Explore QRKuest**](https://kuestapis.pages.dev/) · [**Get Your Free API Key**](https://rapidapi.com/BillionaireGiddyz/api/custom-qr-code-generator-with-logo-qrkuest1/pricing) · [**Browse the Developer Guide**](https://kuestapis.pages.dev/#examples) · [**View Integration Examples**](examples/README.md)
 
 ![QRKuest API examples for developers](docs/assets/banner.png)
 
@@ -16,7 +16,7 @@ Generate a branded QR code, download it as PNG or SVG, and check that it opens t
 
 ## Make your first QR code
 
-1. Open [QRKuest on RapidAPI](https://rapidapi.com/BillionaireGiddyz/api/custom-qr-code-generator-with-logo-qrkuest1) and review the [subscription terms](https://rapidapi.com/BillionaireGiddyz/api/custom-qr-code-generator-with-logo-qrkuest1/pricing). The examples work on BASIC. Pick the application you want to use and locate its `X-RapidAPI-Key` in the request example.
+1. Open [QRKuest on RapidAPI](https://kuestapis.pages.dev/rapidapi) and review the [subscription terms](https://rapidapi.com/BillionaireGiddyz/api/custom-qr-code-generator-with-logo-qrkuest1/pricing). The examples work on BASIC. Pick the application you want to use and locate its `X-RapidAPI-Key` in the request example.
 2. Supply that value as `RAPIDAPI_KEY` in a trusted server environment. The [environment template](.env.example) shows the variable names. The scripts read the process environment directly. Keep keys out of browser code, URLs, Git and shared workspaces.
 3. From the repository root, run **one** command. Each creates `qr.png` in the current directory. Scan it to read `https://example.org/workshops`.
 
@@ -190,7 +190,7 @@ Monthly prices in USD. Review the [current RapidAPI pricing and terms](https://r
 - RapidAPI includes **10 GB per subscription per billing cycle**. It charges the consumer $1 per additional GB, prorated. This separate fee can apply even with hard request caps. Check any payment requirements before enrollment.
 - Send one request at a time. Allow at least one second between calls on BASIC and PRO or four seconds on ULTRA and MEGA. Wait for each response before starting another call.
 
-[**Get Your Free API Key**](https://rapidapi.com/BillionaireGiddyz/api/custom-qr-code-generator-with-logo-qrkuest1/pricing) · [**Explore QRKuest on RapidAPI**](https://rapidapi.com/BillionaireGiddyz/api/custom-qr-code-generator-with-logo-qrkuest1)
+[**Get Your Free API Key**](https://rapidapi.com/BillionaireGiddyz/api/custom-qr-code-generator-with-logo-qrkuest1/pricing) · [**Explore QRKuest on RapidAPI**](https://kuestapis.pages.dev/rapidapi) · [**Developer Website**](https://kuestapis.pages.dev/)
 
 ## Postman and n8n
 

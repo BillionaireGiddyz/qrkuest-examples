@@ -1,6 +1,8 @@
 # QRKuest API for Postman
 
-[Postman Collection v2.1](QRKuest.postman_collection.json) · [Blank Postman Environment](QRKuest.postman_environment.json) · [Explore QRKuest on RapidAPI](https://rapidapi.com/BillionaireGiddyz/api/custom-qr-code-generator-with-logo-qrkuest1)
+[QRKuest developer guide](https://kuestapis.pages.dev/#api)
+
+[Postman Collection v2.1](QRKuest.postman_collection.json) · [Blank Postman Environment](QRKuest.postman_environment.json) · [Explore QRKuest on RapidAPI](https://kuestapis.pages.dev/rapidapi)
 
 Inspect all 14 operations without sending a request. Expand a request and open its saved example. The 14 successful responses and one URL validation error came from local runs with synthetic data. Their timings describe those captures only. Each scan example includes its own PNG so you can send it independently.
 

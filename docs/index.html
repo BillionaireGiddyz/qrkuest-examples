@@ -8,32 +8,35 @@
   <meta name="robots" content="index, follow">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <link rel="canonical" href="https://billionairegiddyz.github.io/qrkuest-examples/">
+  <link rel="canonical" href="https://kuestapis.pages.dev/">
   <link rel="icon" type="image/png" href="assets/grid.png">
   <title>QRKuest API · Custom QR Code Generator with Logo &amp; Scan Verification</title>
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kuestapis.pages.dev/">
   <meta property="og:site_name" content="Kuest APIs">
   <meta property="og:title" content="QRKuest API · Beautiful QR codes. Built for developers.">
   <meta property="og:description" content="Create static QR codes in five formats. Explore 12 designs, copy real requests and get started with your language.">
-  <meta property="og:url" content="https://billionairegiddyz.github.io/qrkuest-examples/">
-  <meta property="og:image" content="https://billionairegiddyz.github.io/qrkuest-examples/assets/social.png">
+  <meta property="og:image" content="https://kuestapis.pages.dev/assets/social.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="QRKuest API by Kuest APIs">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="QRKuest API · Custom QR codes for developers">
   <meta name="twitter:description" content="Generate branded QR codes with automatic digital verification.">
-  <meta name="twitter:image" content="https://billionairegiddyz.github.io/qrkuest-examples/assets/social.png">
+  <meta name="twitter:image" content="https://kuestapis.pages.dev/assets/social.png">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "WebAPI",
   "name": "QRKuest API",
-  "url": "https://billionairegiddyz.github.io/qrkuest-examples/",
+  "url": "https://kuestapis.pages.dev/",
+  "image": "https://kuestapis.pages.dev/assets/social.png",
   "documentation": "https://github.com/BillionaireGiddyz/qrkuest-examples",
   "description": "Static QR code generation with logos, custom styles and digital scan verification. Read and validate raster QR images.",
   "provider": {
     "@type": "Organization",
-    "name": "Kuest APIs"
+    "name": "Kuest APIs",
+    "founder": {"@type": "Person", "name": "Gideon A. Maina"},
+    "email": "Kuestapi@gmail.com"
   },
   "offers": [
     {
@@ -428,7 +431,8 @@ public class Demo
           <details><summary>How do I add a logo?</summary><p>Send a PNG, JPEG or WebP up to 1 MiB and 2048 px per side as <code>logo_base64</code>. Omit the data URI prefix. The service selects error correction H. Try the <a href="https://github.com/BillionaireGiddyz/qrkuest-examples/blob/main/tutorials/python-quickstart.md">Python logo tutorial</a>.</p></details>
           <details><summary>What does a false validation mean?</summary><p>HTTP 200 with <code>verified</code> set to false means the QR was unreadable or the expected text differed. The decode endpoint can return the actual text. Treat decoded data as untrusted.</p></details>
           <details><summary>When should I retry?</summary><p>On 429 check the rate window and monthly counters. Send one request at a time, at least one second apart on BASIC and PRO or four seconds apart on ULTRA and MEGA. For 503 or a timeout, check usage before retrying. A failed attempt can count.</p></details>
-          <details id="privacy"><summary>How is my data handled?</summary><p>The QR application processes files in memory without a customer image archive. RapidAPI handles requests and responses and can keep detailed logs. Use non-sensitive inputs. Anyone with a copy can read a static code. Keep keys on a trusted server and review <a href="https://github.com/BillionaireGiddyz/qrkuest-examples/blob/main/SECURITY.md">security guidance</a>.</p></details>
+          <details id="privacy"><summary>How is my data handled?</summary><p>GitHub Pages serves this copy of the developer guide and may process request data such as your IP address. The QR application processes files in memory without a customer image archive. RapidAPI handles requests and responses and can keep detailed logs. Use non-sensitive inputs. Anyone with a copy can read a static code. Keep keys on a trusted server and review <a href="https://github.com/BillionaireGiddyz/qrkuest-examples/blob/main/SECURITY.md">security guidance</a>.</p></details>
+          <details id="acceptable-use"><summary>What counts as acceptable use?</summary><p>Only submit content you have permission to use. Do not use QRKuest for phishing, fraud, malware, spam or impersonation. Respect plan limits and protect personal information. To report misuse, <a href="mailto:Kuestapi@gmail.com">contact Kuest APIs</a> without sharing API keys or sensitive records.</p></details>
         </div>
       </div>
     </section>
@@ -438,8 +442,8 @@ public class Demo
       </div>
     </section>
   </main>
-  <footer><div class="wrap"><strong>Kuest APIs · Powering what developers build.</strong>
-    <div class="links"><a href="https://github.com/BillionaireGiddyz/qrkuest-examples">Examples on GitHub</a><a href="rapidapi/">Explore QRKuest on RapidAPI</a><a href="#privacy">Privacy</a><a href="mailto:Kuestapi@gmail.com">Support</a></div>
+  <footer><div class="wrap"><div><strong>Kuest APIs · Powering what developers build.</strong><p><small>Gideon A. Maina, Founder</small></p></div>
+    <div class="links"><a href="https://github.com/BillionaireGiddyz/qrkuest-examples">Examples on GitHub</a><a href="rapidapi/">Explore QRKuest on RapidAPI</a><a href="#privacy">Privacy</a><a href="#acceptable-use">Acceptable use</a><a href="mailto:Kuestapi@gmail.com">Support</a></div>
   </div></footer>
   <div class="toast" role="status" aria-live="polite"></div>
   <dialog aria-labelledby="manual-title">

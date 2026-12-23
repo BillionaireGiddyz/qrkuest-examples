@@ -1,5 +1,7 @@
 # QRKuest API workflows for n8n
 
+[QRKuest developer guide](https://kuestapis.pages.dev/#workflows)
+
 Create PNG files from a short list of records. Each template starts with a **Manual Trigger** and runs one item at a time. To try the smallest example, start with [certificate verification](n8n/certificates.json). It needs only a RapidAPI credential.
 
 | Workflow | Input | Output | Calls with the included data |
@@ -15,7 +17,7 @@ All examples fit BASIC. The first four end in **Download PNGs**. They do not sen
 ## Import and connect
 
 1. Download one workflow JSON file. In n8n create a workflow and use **Import from File**. Use a current installation with the built-in Code, HTTP Request, Wait, Loop Over Items and Convert to File nodes.
-2. Open [QRKuest API on RapidAPI](https://rapidapi.com/BillionaireGiddyz/api/custom-qr-code-generator-with-logo-qrkuest1). Review the plan and remaining balances. Check that the request URL and `X-RapidAPI-Host` in the snippet both use `custom-qr-code-generator-with-logo-qrkuest1.p.rapidapi.com`. Stop if they differ from the imported **Generate QR** node.
+2. Open [QRKuest API on RapidAPI](https://kuestapis.pages.dev/rapidapi). Review the plan and remaining balances. Check that the request URL and `X-RapidAPI-Host` in the snippet both use `custom-qr-code-generator-with-logo-qrkuest1.p.rapidapi.com`. Stop if they differ from the imported **Generate QR** node.
 3. In that node select **Generic Credential Type → Header Auth**. Create or select a credential called **QRKuest**. Set its header **Name** to `X-RapidAPI-Key` and its **Value** to your own subscriber key. The node already supplies the public host header. Keep your key in n8n Credentials. There are no embedded keys or account bindings.
 4. In **Edit records**, review the JSON before selecting **Execute workflow**. For Sheets, follow the setup below instead. Do not run multiple copies, retry an unfinished execution or send other requests using the same quota while the workflow runs.
 5. For downloadable templates, open **Download PNGs → Binary → data** and save each file during the current execution. Check the destination and scan a proof at the intended print size. The [automation tutorial](../tutorials/automation.md) explains the file checks and recovery steps.

@@ -1,10 +1,12 @@
 # QRKuest API examples
 
+[QRKuest developer guide](https://kuestapis.pages.dev/#examples)
+
 Pick one language and one example. Each invocation sends at most one request to QRKuest API by Kuest APIs and writes a new file in the current directory. Start with `generate` to create `qr.png`, a 512 px code for `https://example.org/workshops`.
 
 ## Set up access
 
-1. Open the [QRKuest API listing](https://rapidapi.com/BillionaireGiddyz/api/custom-qr-code-generator-with-logo-qrkuest1). Confirm your BASIC access, remaining quotas and bandwidth terms. Copy the application key from your RapidAPI app into a server-side secret manager.
+1. Open the [QRKuest API listing](https://kuestapis.pages.dev/rapidapi). Confirm your BASIC access, remaining quotas and bandwidth terms. Copy the application key from your RapidAPI app into a server-side secret manager.
 2. Inject that key into the process environment as `RAPIDAPI_KEY`. Keep it out of URLs, arguments, log files and source control. Do not run these clients in a browser or expose PHP as a public endpoint.
 3. Run one command below from the repository root. Keep generated files out of Git. If you repeat an example, move the previous output first.
 
