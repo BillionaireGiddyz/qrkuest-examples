@@ -1,0 +1,324 @@
+{
+  "name": "QRKuest | Event tickets",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "ca0784dd-cb5c-586b-b14e-108072192c78",
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"records\": [\n    {\n      \"ticket_id\": \"EVT-A17\",\n      \"check_in_url\": \"https://example.org/check-in/azm9k2\"\n    },\n    {\n      \"ticket_id\": \"EVT-B31\",\n      \"check_in_url\": \"https://example.org/check-in/rtw8y7\"\n    }\n  ]\n}",
+        "options": {}
+      },
+      "id": "6384e41b-ce1a-587c-ab49-42753802158b",
+      "name": "Edit records",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const ids = new Set();\nfunction validId(id) {\n  if (typeof id !== 'string' || !/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}$/.test(id) ||\n      ids.has(id.toLowerCase())) {\n    throw new Error('Use unique IDs of 1–48 letters, digits, underscores or hyphens.');\n  }\n  ids.add(id.toLowerCase());\n  return id;\n}\nfunction shortHttpsURL(url) {\n  const pattern = /^https:\\/\\/(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\\.)+[a-zA-Z]{2,63}(?:[/?#][^\\s\\\\]*)?$/;\n  if (typeof url !== 'string' || url.length > 220 || !pattern.test(url)) {\n    throw new Error('Use a short HTTPS address with a domain name and no spaces.');\n  }\n  return url;\n}\nconst pending = $input.first().json.records;\n\nif (!Array.isArray(pending) || pending.length < 1 || pending.length > 5) {\n  throw new Error('Process one to five records per manual run. Check your quotas first.');\n}\nreturn pending.map(row => {\n  const id = validId(row.ticket_id);\n  const content = { type: 'url', data: shortHttpsURL(row.check_in_url) };\n  const payload = { ...content, size: 768, format: 'png', preset: 'midnight', response_type: 'json' };\n  return { json: { id, filename: 'ticket-' + id + '.png', payload } };\n});"
+      },
+      "id": "6060ab76-0286-53d7-a25a-97b6f5e600f0",
+      "name": "Check records",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "batchSize": 1,
+        "options": {}
+      },
+      "id": "716ac5f0-4974-5f6d-9d12-15f038245049",
+      "name": "One at a time",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        660,
+        240
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "fd7c4140-fbd0-5cfb-9cec-aedacaebd5de",
+      "name": "Download PNGs",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        940,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "resume": "timeInterval",
+        "amount": 5,
+        "unit": "seconds"
+      },
+      "id": "f432d3a8-8a64-5ef0-bdce-7bcf2bcaf781",
+      "name": "Pace requests",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        940,
+        390
+      ],
+      "webhookId": "f90f8e6f-0ee3-527a-af68-d3d38f6330e0"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://custom-qr-code-generator-with-logo-qrkuest1.p.rapidapi.com/v1/qr/generate",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-RapidAPI-Host",
+              "value": "custom-qr-code-generator-with-logo-qrkuest1.p.rapidapi.com"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.payload }}",
+        "options": {
+          "timeout": 90000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "fe617efb-57f0-592c-87de-4add7025ec6e",
+      "name": "Generate QR",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1160,
+        390
+      ],
+      "retryOnFail": false,
+      "onError": "stopWorkflow",
+      "notes": "Select a Header Auth credential named QRKuest with header X-RapidAPI-Key. Keep the key in Credentials."
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const status = $json.statusCode;\nif (status !== 200) {\n  const hint = {\n    401: 'Check your RapidAPI credential and host.',\n    403: 'Check subscription access, output size and format.',\n    413: 'Reduce the input size.',\n    415: 'Use a supported request format.',\n    422: 'Correct the record before trying again.',\n    429: 'Check rate and monthly limits. Wait for the applicable reset.',\n    503: 'Service busy. Check usage before resuming.',\n    504: 'Gateway timed out. Check usage before resuming.'\n  }[status] || 'Check usage and the service before resuming.';\n  throw new Error('QRKuest HTTP ' + (Number.isInteger(status) ? status : 'unknown') + '. ' + hint);\n}\nconst job = $('One at a time').item.json;\nconst qr = $json.body;\nconst bytes = qr?.image_base64;\nif (qr?.verified !== true || qr.format !== 'png' || qr.mime_type !== 'image/png' ||\n    qr.width !== job.payload.size || qr.height !== job.payload.size ||\n    typeof bytes !== 'string' || bytes.length < 100 || bytes.length > 5592408 ||\n    bytes.length % 4 !== 0 || !/^iVBORw0KGgo[A-Za-z0-9+/]*={0,2}$/.test(bytes)) {\n  throw new Error('No verified PNG of the requested size. Stop and inspect the response.');\n}\nreturn { json: { filename: job.filename, png: bytes } };"
+      },
+      "id": "8db20ff8-a178-58b7-bc2b-e5421de800b6",
+      "name": "Require verified PNG",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1380,
+        390
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "toBinary",
+        "sourceProperty": "png",
+        "binaryPropertyName": "data",
+        "options": {
+          "mimeType": "image/png",
+          "fileName": "={{ $json.filename }}"
+        }
+      },
+      "id": "5597df28-7c38-5d5f-89b3-faa9f7b77dbd",
+      "name": "Build PNG",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        1600,
+        390
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 1. Event tickets\nUse a different check-in link per pass. Your check-in service decides whether a ticket is valid or has already been used.\n\nOpen **Edit records** to replace the synthetic JSON. Use 1–5 records per run.\n\n[QRKuest on RapidAPI](https://rapidapi.com/BillionaireGiddyz/api/custom-qr-code-generator-with-logo-qrkuest1)",
+        "width": 610,
+        "height": 260,
+        "color": 5
+      },
+      "id": "25a11214-1a42-5fa6-868b-5540e8410c85",
+      "name": "Start here",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -120
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 2. Connect QRKuest\nIn **Generate QR**, select Header Auth. Use X-RapidAPI-Key as its header name and your RapidAPI key as its value. Keep the key out of the workflow.\n\nRun one workflow at a time. One call per row, spaced by five seconds. Check remaining requests, generations and bandwidth before running.",
+        "width": 565,
+        "height": 305,
+        "color": 4
+      },
+      "id": "e455b601-4752-5dc3-8360-4df11d609583",
+      "name": "Connection",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1130,
+        -100
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 3. Collect the PNG files\nOpen **Download PNGs** → **Binary** → **data**. Save each file. On failure, recover prior outputs from **Build PNG** and remove completed records.\n\nNo automatic retries. A timeout can still consume quota.",
+        "width": 480,
+        "height": 270,
+        "color": 3
+      },
+      "id": "a4e7f43d-4c8f-5346-af3a-d9ca4c4e338a",
+      "name": "Results",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1760,
+        -100
+      ]
+    }
+  ],
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Edit records",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit records": {
+      "main": [
+        [
+          {
+            "node": "Check records",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check records": {
+      "main": [
+        [
+          {
+            "node": "One at a time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One at a time": {
+      "main": [
+        [
+          {
+            "node": "Download PNGs",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Pace requests",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pace requests": {
+      "main": [
+        [
+          {
+            "node": "Generate QR",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate QR": {
+      "main": [
+        [
+          {
+            "node": "Require verified PNG",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Require verified PNG": {
+      "main": [
+        [
+          {
+            "node": "Build PNG",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build PNG": {
+      "main": [
+        [
+          {
+            "node": "One at a time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "saveExecutionProgress": false,
+    "saveManualExecutions": false
+  },
+  "pinData": {}
+}

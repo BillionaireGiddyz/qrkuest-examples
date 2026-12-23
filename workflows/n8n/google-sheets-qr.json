@@ -1,0 +1,575 @@
+{
+  "name": "QRKuest | Google Sheets to Google Drive",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "3214e1a1-2264-50af-9075-fd03a95e7349",
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"spreadsheetId\": \"\",\n  \"folderId\": \"\"\n}",
+        "options": {}
+      },
+      "id": "5fd722d7-9c5e-5fa9-be21-263dc5fe2a55",
+      "name": "Choose storage",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const { spreadsheetId, folderId } = $input.first().json;\nif (![spreadsheetId, folderId].every(v => typeof v === 'string' && /^[a-zA-Z0-9_-]{12,256}$/.test(v))) {\n  throw new Error('Set the spreadsheet ID and restricted My Drive folder ID before running.');\n}\nreturn [{ json: { spreadsheetId, folderId } }];"
+      },
+      "id": "e592381d-313b-504d-a78c-08c5dbcd55cc",
+      "name": "Check storage",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "resource": "sheet",
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Check storage').first().json.spreadsheetId }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Queue"
+        },
+        "options": {}
+      },
+      "id": "8139a392-58fa-5fbc-a3aa-caffbf95f1ba",
+      "name": "Read queue",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        660,
+        240
+      ],
+      "retryOnFail": false,
+      "onError": "stopWorkflow"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const ids = new Set();\nfunction validId(id) {\n  if (typeof id !== 'string' || !/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}$/.test(id) ||\n      ids.has(id.toLowerCase())) {\n    throw new Error('Use unique IDs of 1–48 letters, digits, underscores or hyphens.');\n  }\n  ids.add(id.toLowerCase());\n  return id;\n}\nfunction shortHttpsURL(url) {\n  const pattern = /^https:\\/\\/(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\\.)+[a-zA-Z]{2,63}(?:[/?#][^\\s\\\\]*)?$/;\n  if (typeof url !== 'string' || url.length > 220 || !pattern.test(url)) {\n    throw new Error('Use a short HTTPS address with a domain name and no spaces.');\n  }\n  return url;\n}\nconst rows = $input.all().map(item => item.json);\nconst pending = [];\nfor (const row of rows) {\n  validId(row.id);\n  if (!['READY', 'SAVED', 'HOLD'].includes(row.status)) {\n    throw new Error('Each row needs a status of READY, SAVED or HOLD.');\n  }\n  if (row.status !== 'READY') continue;\n  if (String(row.file_id ?? '').trim()) {\n    throw new Error('A READY row already has a file ID. Reconcile the sheet and folder first.');\n  }\n  pending.push(row);\n}\nif (pending.length === 0) return [];\n\nif (!Array.isArray(pending) || pending.length < 1 || pending.length > 5) {\n  throw new Error('Process one to five records per manual run. Check your quotas first.');\n}\nreturn pending.map(row => {\n  const id = row.id;\n  const content = { type: 'url', data: shortHttpsURL(row.url) };\n  const payload = { ...content, size: 768, format: 'png', preset: 'professional', response_type: 'json' };\n  return { json: { id, filename: 'sheet-' + id + '.png', payload } };\n});"
+      },
+      "id": "725335b2-c3fe-58b1-82b4-88441e0ef3c2",
+      "name": "Check records",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "batchSize": 1,
+        "options": {}
+      },
+      "id": "73276eb3-7573-5e5d-8a9e-37a6d53643b7",
+      "name": "One at a time",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        1100,
+        240
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "289a7ee9-14ac-587f-8a36-83dcf11fd27c",
+      "name": "Saved rows",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1380,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "resume": "timeInterval",
+        "amount": 5,
+        "unit": "seconds"
+      },
+      "id": "098c8756-d666-5a10-9499-9e886deaa830",
+      "name": "Pace requests",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1380,
+        390
+      ],
+      "webhookId": "4249367f-b37b-5023-980e-2f7e0a3dc915"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://custom-qr-code-generator-with-logo-qrkuest1.p.rapidapi.com/v1/qr/generate",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-RapidAPI-Host",
+              "value": "custom-qr-code-generator-with-logo-qrkuest1.p.rapidapi.com"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.payload }}",
+        "options": {
+          "timeout": 90000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "5d743339-4691-558d-90cc-7765ef8d1d76",
+      "name": "Generate QR",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1600,
+        390
+      ],
+      "retryOnFail": false,
+      "onError": "stopWorkflow",
+      "notes": "Select a Header Auth credential named QRKuest with header X-RapidAPI-Key. Keep the key in Credentials."
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const status = $json.statusCode;\nif (status !== 200) {\n  const hint = {\n    401: 'Check your RapidAPI credential and host.',\n    403: 'Check subscription access, output size and format.',\n    413: 'Reduce the input size.',\n    415: 'Use a supported request format.',\n    422: 'Correct the record before trying again.',\n    429: 'Check rate and monthly limits. Wait for the applicable reset.',\n    503: 'Service busy. Check usage before resuming.',\n    504: 'Gateway timed out. Check usage before resuming.'\n  }[status] || 'Check usage and the service before resuming.';\n  throw new Error('QRKuest HTTP ' + (Number.isInteger(status) ? status : 'unknown') + '. ' + hint);\n}\nconst job = $('One at a time').item.json;\nconst qr = $json.body;\nconst bytes = qr?.image_base64;\nif (qr?.verified !== true || qr.format !== 'png' || qr.mime_type !== 'image/png' ||\n    qr.width !== job.payload.size || qr.height !== job.payload.size ||\n    typeof bytes !== 'string' || bytes.length < 100 || bytes.length > 5592408 ||\n    bytes.length % 4 !== 0 || !/^iVBORw0KGgo[A-Za-z0-9+/]*={0,2}$/.test(bytes)) {\n  throw new Error('No verified PNG of the requested size. Stop and inspect the response.');\n}\nreturn { json: { filename: job.filename, png: bytes } };"
+      },
+      "id": "149649de-adeb-5eb9-8ea7-291ee10e8365",
+      "name": "Require verified PNG",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1820,
+        390
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "toBinary",
+        "sourceProperty": "png",
+        "binaryPropertyName": "data",
+        "options": {
+          "mimeType": "image/png",
+          "fileName": "={{ $json.filename }}"
+        }
+      },
+      "id": "804787c9-6b6a-5169-b2ea-cbe5a0163cd8",
+      "name": "Build PNG",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        2040,
+        390
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "resource": "file",
+        "operation": "upload",
+        "inputDataFieldName": "data",
+        "name": "={{ $binary.data.fileName }}",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive",
+          "cachedResultName": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Check storage').first().json.folderId }}"
+        },
+        "options": {}
+      },
+      "id": "c9f913ef-f5a9-58d6-b153-afb8d8738e99",
+      "name": "Store private PNG",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        2260,
+        390
+      ],
+      "retryOnFail": false,
+      "onError": "stopWorkflow"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "if (typeof $json.id !== 'string' || !/^[a-zA-Z0-9_-]{12,256}$/.test($json.id)) {\n  throw new Error('Missing Drive file ID. Inspect the folder before resuming.');\n}\nreturn { json: { id: $('One at a time').item.json.id, file_id: $json.id } };"
+      },
+      "id": "68f9d875-cf67-5fb8-943d-7c3bfed7e4ba",
+      "name": "Check upload",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2480,
+        390
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "resource": "sheet",
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Check storage').first().json.spreadsheetId }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Queue"
+        },
+        "options": {},
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $json.id }}",
+            "status": "SAVED",
+            "file_id": "={{ $json.file_id }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "url",
+              "displayName": "url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "file_id",
+              "displayName": "file_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "id": "1f938f1c-7432-5f84-ace2-80cb640cb2cf",
+      "name": "Mark saved",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        2700,
+        390
+      ],
+      "retryOnFail": false,
+      "onError": "stopWorkflow",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "if ($json.status !== 'SAVED' || !$json.file_id || !$json.id) {\n  throw new Error('Missing row update. Inspect Drive and reconcile the sheet before trying again.');\n}\nreturn { json: { id: $json.id, file_id: $json.file_id, status: 'SAVED' } };"
+      },
+      "id": "1deb27aa-bd72-588f-b9d5-49dd94dee770",
+      "name": "Confirm update",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2920,
+        390
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 1. Google Sheets to Google Drive\nUse a dedicated Queue tab with id, url, status and file_id. READY rows with blank file_id are eligible. Pick a restricted folder in My Drive.\n\nSet both IDs in **Choose storage**. Connect Google Sheets and Drive OAuth credentials.\n\n[QRKuest on RapidAPI](https://rapidapi.com/BillionaireGiddyz/api/custom-qr-code-generator-with-logo-qrkuest1)",
+        "width": 610,
+        "height": 260,
+        "color": 5
+      },
+      "id": "00b6b699-1229-5737-a362-21322d38df5b",
+      "name": "Start here",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -120
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 2. Connect QRKuest\nIn **Generate QR**, select Header Auth. Use X-RapidAPI-Key as its header name and your RapidAPI key as its value. Keep the key out of the workflow.\n\nRun one workflow at a time. One call per row, spaced by five seconds. Check remaining requests, generations and bandwidth before running.",
+        "width": 565,
+        "height": 305,
+        "color": 4
+      },
+      "id": "f860426e-fd8f-5219-a9f1-71cb78dbb2d4",
+      "name": "Connection",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1570,
+        -100
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 3. Confirm delivery\nCheck **Saved rows** and compare file IDs with Drive before repeating. If a write fails, reconcile both locations first.\n\nNo automatic retries. A timeout can still consume quota.",
+        "width": 480,
+        "height": 270,
+        "color": 3
+      },
+      "id": "837236f1-f24d-5485-9a3a-4da5ac90fb90",
+      "name": "Results",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2200,
+        -100
+      ]
+    }
+  ],
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Choose storage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Choose storage": {
+      "main": [
+        [
+          {
+            "node": "Check storage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check storage": {
+      "main": [
+        [
+          {
+            "node": "Read queue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read queue": {
+      "main": [
+        [
+          {
+            "node": "Check records",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check records": {
+      "main": [
+        [
+          {
+            "node": "One at a time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One at a time": {
+      "main": [
+        [
+          {
+            "node": "Saved rows",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Pace requests",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pace requests": {
+      "main": [
+        [
+          {
+            "node": "Generate QR",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate QR": {
+      "main": [
+        [
+          {
+            "node": "Require verified PNG",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Require verified PNG": {
+      "main": [
+        [
+          {
+            "node": "Build PNG",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build PNG": {
+      "main": [
+        [
+          {
+            "node": "Store private PNG",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Store private PNG": {
+      "main": [
+        [
+          {
+            "node": "Check upload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check upload": {
+      "main": [
+        [
+          {
+            "node": "Mark saved",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark saved": {
+      "main": [
+        [
+          {
+            "node": "Confirm update",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Confirm update": {
+      "main": [
+        [
+          {
+            "node": "One at a time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "saveExecutionProgress": false,
+    "saveManualExecutions": false
+  },
+  "pinData": {}
+}

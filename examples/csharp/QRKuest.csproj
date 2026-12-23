@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="../requests.json" Link="requests.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../gallery/mark.png" Link="mark.png" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

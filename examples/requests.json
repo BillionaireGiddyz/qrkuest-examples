@@ -1,0 +1,180 @@
+{
+  "generate": {
+    "path": "/v1/qr/generate",
+    "file": "qr.png",
+    "body": {
+      "type": "url",
+      "data": "https://example.org/workshops",
+      "format": "png",
+      "size": 512
+    }
+  },
+  "text": {
+    "path": "/v1/qr/generate",
+    "file": "hello.png",
+    "body": {
+      "data": "Hello, 世界!"
+    }
+  },
+  "telephone": {
+    "path": "/v1/qr/generate",
+    "file": "call.png",
+    "body": {
+      "type": "telephone",
+      "data": "+12025550123"
+    }
+  },
+  "logo": {
+    "path": "/v1/qr/custom",
+    "file": "logo.png",
+    "body": {
+      "type": "url",
+      "data": "https://example.org/workshops",
+      "size": 768,
+      "preset": "professional",
+      "logo_size": 0.16,
+      "logo_padding": 1
+    },
+    "upload": "logo_base64"
+  },
+  "custom": {
+    "path": "/v1/qr/custom",
+    "file": "custom.png",
+    "body": {
+      "type": "url",
+      "data": "https://example.org/workshops",
+      "size": 768,
+      "foreground": "#123464",
+      "gradient": {
+        "type": "linear",
+        "end_color": "#006858",
+        "angle": 45
+      },
+      "module_shape": "rounded",
+      "eye_shape": "rounded"
+    }
+  },
+  "svg": {
+    "path": "/v1/qr/generate",
+    "file": "qr.svg",
+    "body": {
+      "type": "url",
+      "data": "https://example.org/workshops",
+      "format": "svg",
+      "foreground": "#134976",
+      "size": 768
+    }
+  },
+  "jpeg": {
+    "path": "/v1/qr/generate",
+    "file": "qr.jpeg",
+    "body": {
+      "type": "url",
+      "data": "https://example.org/workshops",
+      "format": "jpeg",
+      "preset": "corporate"
+    }
+  },
+  "webp": {
+    "path": "/v1/qr/generate",
+    "file": "qr.webp",
+    "body": {
+      "type": "url",
+      "data": "https://example.org/workshops",
+      "format": "webp",
+      "preset": "ocean"
+    }
+  },
+  "wifi": {
+    "path": "/v1/qr/wifi",
+    "file": "guest.png",
+    "body": {
+      "ssid": "Workshop;Guests",
+      "security": "WPA",
+      "password": "sample,only-2027",
+      "hidden": false
+    }
+  },
+  "vcard": {
+    "path": "/v1/qr/vcard",
+    "file": "contact.png",
+    "body": {
+      "name": "Ari Lane",
+      "phone": "+12025550123",
+      "email": "ari@example.org",
+      "organization": "Workshop Studio",
+      "size": 768,
+      "preset": "professional"
+    }
+  },
+  "whatsapp": {
+    "path": "/v1/qr/whatsapp",
+    "file": "whatsapp.png",
+    "body": {
+      "phone": "+12025550123",
+      "message": "Is there room in the Saturday workshop?"
+    }
+  },
+  "email": {
+    "path": "/v1/qr/email",
+    "file": "email.png",
+    "body": {
+      "to": "classes@example.org",
+      "subject": "Workshop booking",
+      "body": "Please send me the schedule."
+    }
+  },
+  "sms": {
+    "path": "/v1/qr/sms",
+    "file": "sms.png",
+    "body": {
+      "phone": "+12025550123",
+      "message": "I am at the studio."
+    }
+  },
+  "location": {
+    "path": "/v1/qr/location",
+    "file": "map.png",
+    "body": {
+      "latitude": 40.4168,
+      "longitude": -3.7038
+    }
+  },
+  "event": {
+    "path": "/v1/qr/event",
+    "file": "event.png",
+    "body": {
+      "summary": "Design workshop",
+      "location": "Studio 2",
+      "start": "2027-09-18T10:00:00Z",
+      "end": "2027-09-18T12:00:00Z",
+      "size": 768
+    }
+  },
+  "decode": {
+    "path": "/v1/qr/decode",
+    "file": "decoded.json",
+    "body": {},
+    "upload": "image_base64"
+  },
+  "validate": {
+    "path": "/v1/qr/validate",
+    "file": "validated.json",
+    "body": {
+      "expected_data": "https://example.org/workshops"
+    },
+    "upload": "image_base64"
+  },
+  "styles": {
+    "path": "/v1/styles",
+    "file": "styles.json"
+  },
+  "presets": {
+    "path": "/v1/presets",
+    "file": "presets.json"
+  },
+  "formats": {
+    "path": "/v1/formats",
+    "file": "formats.json"
+  }
+}

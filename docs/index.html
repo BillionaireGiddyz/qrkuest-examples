@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Build branded QR codes with logos, gradients and 12 presets. Explore verified PNG, SVG, WebP, JPEG and PDF output with five server-side clients and n8n workflows.">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="robots" content="index, follow">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="canonical" href="https://billionairegiddyz.github.io/qrkuest-examples/">
+  <link rel="icon" type="image/png" href="assets/grid.png">
+  <title>QRKuest API · Custom QR Code Generator with Logo &amp; Scan Verification</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kuest APIs">
+  <meta property="og:title" content="QRKuest API · Beautiful QR codes. Built for developers.">
+  <meta property="og:description" content="Create static QR codes in five formats. Explore 12 designs, copy real requests and get started with your language.">
+  <meta property="og:url" content="https://billionairegiddyz.github.io/qrkuest-examples/">
+  <meta property="og:image" content="https://billionairegiddyz.github.io/qrkuest-examples/assets/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="QRKuest API by Kuest APIs">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="QRKuest API · Custom QR codes for developers">
+  <meta name="twitter:description" content="Generate branded QR codes with automatic digital verification.">
+  <meta name="twitter:image" content="https://billionairegiddyz.github.io/qrkuest-examples/assets/social.png">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "WebAPI",
+  "name": "QRKuest API",
+  "url": "https://billionairegiddyz.github.io/qrkuest-examples/",
+  "documentation": "https://github.com/BillionaireGiddyz/qrkuest-examples",
+  "description": "Static QR code generation with logos, custom styles and digital scan verification. Read and validate raster QR images.",
+  "provider": {
+    "@type": "Organization",
+    "name": "Kuest APIs"
+  },
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "BASIC",
+      "price": "0",
+      "priceCurrency": "USD",
+      "url": "https://rapidapi.com/BillionaireGiddyz/api/custom-qr-code-generator-with-logo-qrkuest1/pricing"
+    },
+    {
+      "@type": "Offer",
+      "name": "PRO",
+      "price": "6.99",
+      "priceCurrency": "USD",
+      "url": "https://rapidapi.com/BillionaireGiddyz/api/custom-qr-code-generator-with-logo-qrkuest1/pricing"
+    },
+    {
+      "@type": "Offer",
+      "name": "ULTRA",
+      "price": "14.99",
+      "priceCurrency": "USD",
+      "url": "https://rapidapi.com/BillionaireGiddyz/api/custom-qr-code-generator-with-logo-qrkuest1/pricing"
+    },
+    {
+      "@type": "Offer",
+      "name": "MEGA",
+      "price": "39.99",
+      "priceCurrency": "USD",
+      "url": "https://rapidapi.com/BillionaireGiddyz/api/custom-qr-code-generator-with-logo-qrkuest1/pricing"
+    }
+  ]
+}</script>
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <svg aria-hidden="true" class="sprite" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="forward" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="clone" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-13-4 16"/></symbol>
+    <symbol id="lines" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap mast">
+      <a class="brand" href="#main">
+        <img src="assets/grid.png" alt="" width="39" height="39">
+        <span>QRKuest<small>by Kuest APIs</small></span>
+      </a>
+      <button class="nav-button" aria-expanded="false" aria-controls="nav" aria-label="Navigation menu"><svg aria-hidden="true" class="icon"><use href="#lines"/></svg></button>
+      <nav id="nav" aria-label="Main">
+        <a href="#gallery">Gallery</a>
+        <a href="#examples">Examples</a>
+        <a href="#api">API</a>
+        <a href="#workflows">Workflows</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="button compact" href="https://rapidapi.com/BillionaireGiddyz/api/custom-qr-code-generator-with-logo-qrkuest1/pricing">Get Your Free API Key <svg aria-hidden="true" class="icon"><use href="#forward"/></svg></a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="wrap hero" aria-labelledby="headline">
+      <div class="intro">
+        <p class="eyebrow">QRKuest API</p>
+        <h1 id="headline">Beautiful QR codes.<br><span>Built for developers.</span></h1>
+        <p class="lead">Generate static QR codes with your logo and colors. Every file passes a digital scan check against your original data.</p>
+        <div class="actions">
+          <a class="button" href="https://rapidapi.com/BillionaireGiddyz/api/custom-qr-code-generator-with-logo-qrkuest1/pricing">Get Your Free API Key <svg aria-hidden="true" class="icon"><use href="#forward"/></svg></a>
+          <a class="secondary" href="#examples"><svg aria-hidden="true" class="icon"><use href="#code"/></svg> Explore Examples</a>
+        </div>
+        <p class="subtle">BASIC includes 100 generations a month. <a href="#pricing">See all limits</a></p>
+      </div>
+      <figure class="hero-art">
+        <img src="assets/hero.png" alt="Branded QR code designs created with QRKuest" width="1200" height="1000" fetchpriority="high">
+      </figure>
+    </section>
+    <section class="gallery divider" id="gallery" aria-labelledby="gallery-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Design gallery</p>
+            <h2 id="gallery-title">Pick a style. Copy the JSON.</h2>
+            <p>Choose a code to copy its exact request body, including the logo where used.</p>
+          </div>
+          <a class="text-link" href="guides/gallery.pdf"><svg aria-hidden="true" class="icon"><use href="#download"/></svg> Gallery PDF</a>
+        </div>
+        <ul class="samples">
+          <li><button type="button" data-preset="classic" aria-label="Copy Classic request JSON">
+            <img src="assets/gallery/classic.png" alt="" width="768" height="768" >
+            <span>Classic<svg aria-hidden="true" class="icon"><use href="#clone"/></svg></span>
+          </button></li>
+          <li><button type="button" data-preset="ocean" aria-label="Copy Ocean request JSON">
+            <img src="assets/gallery/ocean.png" alt="" width="768" height="768" >
+            <span>Ocean<svg aria-hidden="true" class="icon"><use href="#clone"/></svg></span>
+          </button></li>
+          <li><button type="button" data-preset="gradient" aria-label="Copy Gradient request JSON">
+            <img src="assets/gallery/gradient.png" alt="" width="768" height="768" >
+            <span>Gradient<svg aria-hidden="true" class="icon"><use href="#clone"/></svg></span>
+          </button></li>
+          <li><button type="button" data-preset="emerald" aria-label="Copy Emerald request JSON">
+            <img src="assets/gallery/emerald.png" alt="" width="768" height="768" >
+            <span>Emerald<svg aria-hidden="true" class="icon"><use href="#clone"/></svg></span>
+          </button></li>
+          <li><button type="button" data-preset="midnight" aria-label="Copy Midnight request JSON">
+            <img src="assets/gallery/midnight.png" alt="" width="768" height="768" >
+            <span>Midnight<svg aria-hidden="true" class="icon"><use href="#clone"/></svg></span>
+          </button></li>
+          <li><button type="button" data-preset="violet" aria-label="Copy Violet request JSON">
+            <img src="assets/gallery/violet.png" alt="" width="768" height="768" >
+            <span>Violet<svg aria-hidden="true" class="icon"><use href="#clone"/></svg></span>
+          </button></li>
+          <li><button type="button" data-preset="professional" aria-label="Copy Professional request JSON">
+            <img src="assets/gallery/professional.png" alt="" width="768" height="768" loading="lazy">
+            <span>Professional<svg aria-hidden="true" class="icon"><use href="#clone"/></svg></span>
+          </button></li>
+          <li><button type="button" data-preset="rounded" aria-label="Copy Rounded request JSON">
+            <img src="assets/gallery/rounded.png" alt="" width="768" height="768" loading="lazy">
+            <span>Rounded<svg aria-hidden="true" class="icon"><use href="#clone"/></svg></span>
+          </button></li>
+          <li><button type="button" data-preset="minimal" aria-label="Copy Minimal request JSON">
+            <img src="assets/gallery/minimal.png" alt="" width="768" height="768" loading="lazy">
+            <span>Minimal<svg aria-hidden="true" class="icon"><use href="#clone"/></svg></span>
+          </button></li>
+          <li><button type="button" data-preset="luxury" aria-label="Copy Luxury request JSON">
+            <img src="assets/gallery/luxury.png" alt="" width="768" height="768" loading="lazy">
+            <span>Luxury<svg aria-hidden="true" class="icon"><use href="#clone"/></svg></span>
+          </button></li>
+          <li><button type="button" data-preset="corporate" aria-label="Copy Corporate request JSON">
+            <img src="assets/gallery/corporate.png" alt="" width="768" height="768" loading="lazy">
+            <span>Corporate<svg aria-hidden="true" class="icon"><use href="#clone"/></svg></span>
+          </button></li>
+          <li><button type="button" data-preset="print" aria-label="Copy Print request JSON">
+            <img src="assets/gallery/print.png" alt="" width="768" height="768" loading="lazy">
+            <span>Print<svg aria-hidden="true" class="icon"><use href="#clone"/></svg></span>
+          </button></li>
+        </ul>
+        <p class="sample-note">Send the JSON to <code>POST /v1/qr/custom</code> for a 768 px PNG. The sample URLs use example.org. <a href="assets/mark.png" download="mark.png">Download the sample logo</a></p>
+        <noscript>Enable JavaScript to copy requests or browse the <a href="https://github.com/BillionaireGiddyz/qrkuest-examples/tree/main/examples">examples on GitHub</a>.</noscript>
+      </div>
+    </section>
+    <section class="wrap split getting-started" id="examples" aria-labelledby="examples-title">
+      <div>
+        <p class="eyebrow">Quickstart</p>
+        <h2 id="examples-title">Your first verified PNG</h2>
+        <ol class="instructions">
+          <li><strong>Choose your plan</strong><p>Start with <a href="https://rapidapi.com/BillionaireGiddyz/api/custom-qr-code-generator-with-logo-qrkuest1/pricing">BASIC on RapidAPI</a>. Open the listing’s code snippet and locate your application key.</p></li>
+          <li><strong>Set your server environment</strong><p>Supply <code>RAPIDAPI_KEY</code> on the server. Never put it in a web page or client app.</p></li>
+          <li><strong>Run one example</strong><p>Use a fresh directory. The script saves <code>code.png</code> with the Ocean preset. Scan it to read <code>https://example.org</code>.</p></li>
+        </ol>
+        <div class="links">
+          <a href="https://github.com/BillionaireGiddyz/qrkuest-examples/tree/main/examples">Browse Code Examples <svg aria-hidden="true" class="icon"><use href="#forward"/></svg></a>
+          <a href="guides/quickstart.pdf"><svg aria-hidden="true" class="icon"><use href="#download"/></svg> Quickstart PDF</a>
+        </div>
+      </div>
+      <div class="editor">
+        <div class="bar">
+          <div role="tablist" aria-label="Example language">
+            <button id="lang0" role="tab" aria-selected="true" aria-controls="panel0" tabindex="0">Python</button>
+            <button id="lang1" role="tab" aria-selected="false" aria-controls="panel1" tabindex="-1">Node.js</button>
+            <button id="lang2" role="tab" aria-selected="false" aria-controls="panel2" tabindex="-1">cURL</button>
+            <button id="lang3" role="tab" aria-selected="false" aria-controls="panel3" tabindex="-1">PHP</button>
+            <button id="lang4" role="tab" aria-selected="false" aria-controls="panel4" tabindex="-1">C#</button>
+          </div>
+          <button class="copy-code" aria-label="Copy code example"><svg aria-hidden="true" class="icon"><use href="#clone"/></svg> <span>Copy</span></button>
+        </div>
+          <section id="panel0" role="tabpanel" aria-labelledby="lang0">
+            <pre tabindex="0" aria-label="Python example"><code>import os
+import requests
+
+host = "custom-qr-code-generator-with-logo-qrkuest1.p.rapidapi.com"
+headers = {
+    "X-RapidAPI-Key": os.environ["RAPIDAPI_KEY"],
+    "X-RapidAPI-Host": host,
+}
+payload = {
+    "type": "url",
+    "data": "https://example.org",
+    "preset": "ocean",
+}
+
+r = requests.post(
+    f"https://{host}/v1/qr/generate",
+    json=payload, headers=headers,
+    timeout=90, allow_redirects=False,
+)
+if (r.status_code != 200
+        or r.headers.get("Content-Type") != "image/png"
+        or r.headers.get("X-QR-Verified") != "true"):
+    raise SystemExit(f"Check access and usage. HTTP {r.status_code}")
+
+with open("code.png", "xb") as output:
+    output.write(r.content)</code></pre>
+            <div class="panel-end"><span>Python 3.11+ with Requests</span><a href="https://github.com/BillionaireGiddyz/qrkuest-examples/blob/main/examples/python/qrkuest.py">Full client <svg aria-hidden="true" class="icon"><use href="#forward"/></svg></a></div>
+          </section>
+          <section id="panel1" role="tabpanel" aria-labelledby="lang1" hidden>
+            <pre tabindex="0" aria-label="Node.js example"><code>import { writeFile } from "node:fs/promises";
+
+const host = "custom-qr-code-generator-with-logo-qrkuest1.p.rapidapi.com";
+const key = process.env.RAPIDAPI_KEY;
+if (!key) throw new Error("Set RAPIDAPI_KEY first.");
+
+const response = await fetch("https://" + host + "/v1/qr/generate", {
+  method: "POST",
+  headers: {
+    "X-RapidAPI-Host": host,
+    "X-RapidAPI-Key": key,
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({
+    type: "url", data: "https://example.org", preset: "ocean"
+  }),
+  signal: AbortSignal.timeout(90_000),
+  redirect: "error"
+});
+
+if (response.status !== 200 || response.headers.get("content-type") !== "image/png" ||
+    response.headers.get("x-qr-verified") !== "true") {
+  throw new Error("Check access and usage. HTTP " + response.status);
+}
+const bytes = Buffer.from(await response.arrayBuffer());
+await writeFile("code.png", bytes, { flag: "wx", mode: 0o600 });</code></pre>
+            <div class="panel-end"><span>Node.js 22+ · Save as code.mjs</span><a href="https://github.com/BillionaireGiddyz/qrkuest-examples/blob/main/examples/javascript/qrkuest.mjs">Full client <svg aria-hidden="true" class="icon"><use href="#forward"/></svg></a></div>
+          </section>
+          <section id="panel2" role="tabpanel" aria-labelledby="lang2" hidden>
+            <pre tabindex="0" aria-label="cURL example"><code>#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+host=custom-qr-code-generator-with-logo-qrkuest1.p.rapidapi.com
+key=$RAPIDAPI_KEY
+unset RAPIDAPI_KEY
+[[ -n "$key" &amp;&amp; "$key" != *[![:graph:]]* ]] || exit 2
+tmp=$(mktemp)
+trap 'rm -f "$tmp"' EXIT
+result=$(printf 'X-RapidAPI-Key: %s\n' "$key" |
+  curl -q -sS --max-time 90 --header @- \
+    --header "X-RapidAPI-Host: $host" \
+    --json '{"data":"https://example.org","type":"url","preset":"ocean"}' \
+    --output "$tmp" \
+    --write-out '%{http_code}|%{content_type}|%header{x-qr-verified}' \
+    "https://$host/v1/qr/generate")
+[[ "$result" == "200|image/png|true" ]] || exit 1
+set -o noclobber
+cat "$tmp" &gt; code.png</code></pre>
+            <div class="panel-end"><span>Bash and cURL 7.84+</span><a href="https://github.com/BillionaireGiddyz/qrkuest-examples/blob/main/examples/curl/qrkuest.sh">Full client <svg aria-hidden="true" class="icon"><use href="#forward"/></svg></a></div>
+          </section>
+          <section id="panel3" role="tabpanel" aria-labelledby="lang3" hidden>
+            <pre tabindex="0" aria-label="PHP example"><code>&lt;?php
+if (PHP_SAPI !== 'cli') exit(1);
+umask(0077);
+$host = 'custom-qr-code-generator-with-logo-qrkuest1.p.rapidapi.com';
+$key = getenv('RAPIDAPI_KEY');
+if (!$key || !preg_match('/\A[!-~]+\z/', $key)) exit(1);
+
+$ch = curl_init("https://$host/v1/qr/generate");
+$verified = false;
+curl_setopt_array($ch, [
+    CURLOPT_TIMEOUT =&gt; 90,
+    CURLOPT_RETURNTRANSFER =&gt; true,
+    CURLOPT_FOLLOWLOCATION =&gt; false,
+    CURLOPT_HTTPHEADER =&gt; [
+        "X-RapidAPI-Key: $key", "X-RapidAPI-Host: $host",
+        "Content-Type: application/json"
+    ],
+    CURLOPT_POSTFIELDS =&gt; json_encode([
+        "type" =&gt; "url", "data" =&gt; "https://example.org", "preset" =&gt; "ocean"
+    ], JSON_THROW_ON_ERROR),
+    CURLOPT_HEADERFUNCTION =&gt; function ($ch, $line) use (&amp;$verified) {
+        if (strtolower(trim($line)) === 'x-qr-verified: true') $verified = true;
+        return strlen($line);
+    }
+]);
+$data = curl_exec($ch);
+if (!$verified || !$data || curl_getinfo($ch, CURLINFO_HTTP_CODE) !== 200 ||
+    curl_getinfo($ch, CURLINFO_CONTENT_TYPE) !== 'image/png') exit(1);
+$file = fopen('code.png', 'xb');
+if (!$file || fwrite($file, $data) !== strlen($data)) exit(1);
+fclose($file);</code></pre>
+            <div class="panel-end"><span>PHP 8.2+ CLI with curl</span><a href="https://github.com/BillionaireGiddyz/qrkuest-examples/blob/main/examples/php/qrkuest.php">Full client <svg aria-hidden="true" class="icon"><use href="#forward"/></svg></a></div>
+          </section>
+          <section id="panel4" role="tabpanel" aria-labelledby="lang4" hidden>
+            <pre tabindex="0" aria-label="C# example"><code>using System;
+using System.IO;
+using System.Linq;
+using System.Net.Http;
+using System.Text;
+using System.Threading.Tasks;
+
+public class Demo
+{
+    public static async Task Main()
+    {
+        const string Host = "custom-qr-code-generator-with-logo-qrkuest1.p.rapidapi.com";
+        var key = Environment.GetEnvironmentVariable("RAPIDAPI_KEY");
+        if (string.IsNullOrWhiteSpace(key)) throw new Exception("Set RAPIDAPI_KEY.");
+
+        using var client = new HttpClient(
+            new HttpClientHandler { AllowAutoRedirect = false });
+        client.Timeout = TimeSpan.FromSeconds(90);
+        client.DefaultRequestHeaders.Add("X-RapidAPI-Key", key);
+        client.DefaultRequestHeaders.Add("X-RapidAPI-Host", Host);
+        var url = "https://" + Host + "/v1/qr/generate";
+        var json = """{"data":"https://example.org","type":"url","preset":"ocean"}""";
+        using var content = new StringContent(json, Encoding.UTF8, "application/json");
+        using var result = await client.PostAsync(url, content);
+        if ((int)result.StatusCode != 200 ||
+            result.Content.Headers.ContentType?.MediaType != "image/png" ||
+            result.Headers.GetValues("X-QR-Verified").Single() != "true")
+            throw new Exception("Expected a verified PNG.");
+        using var output = new FileStream("code.png", FileMode.CreateNew);
+        await result.Content.CopyToAsync(output);
+    }
+}</code></pre>
+            <div class="panel-end"><span>.NET 10 · Save as Program.cs</span><a href="https://github.com/BillionaireGiddyz/qrkuest-examples/blob/main/examples/csharp/Program.cs">Full client <svg aria-hidden="true" class="icon"><use href="#forward"/></svg></a></div>
+          </section>
+      </div>
+    </section>
+    <section class="divider" id="api" aria-labelledby="api-title">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow">API reference</p>
+          <h2 id="api-title">Create, read and verify</h2>
+          <p>Send one JSON object per POST. Request a binary file or Base64 with metadata. Add a logo as Base64 or use the multipart option on <code>/custom</code>.</p>
+          <p>Choose PNG, JPEG, WebP or SVG. Paid plans also support PDF. Decode and validate accept PNG, JPEG or WebP.</p>
+          <a class="text-link" href="https://rapidapi.com/BillionaireGiddyz/api/custom-qr-code-generator-with-logo-qrkuest1">Explore QRKuest on RapidAPI <svg aria-hidden="true" class="icon"><use href="#forward"/></svg></a>
+        </div>
+        <div class="endpoints">
+          <div><h3>Create a QR code</h3><ul><li><b>POST</b> <code>/v1/qr/generate</code></li><li><b>POST</b> <code>/v1/qr/custom</code></li></ul></div>
+          <div><h3>Encode structured data</h3><ul><li><b>POST</b> <code>/v1/qr/wifi</code></li><li><b>POST</b> <code>/v1/qr/vcard</code></li><li><b>POST</b> <code>/v1/qr/email</code></li><li><b>POST</b> <code>/v1/qr/whatsapp</code></li><li><b>POST</b> <code>/v1/qr/sms</code></li><li><b>POST</b> <code>/v1/qr/location</code></li><li><b>POST</b> <code>/v1/qr/event</code></li></ul></div>
+          <div><h3>Scan a QR image</h3><ul><li><b>POST</b> <code>/v1/qr/decode</code></li><li><b>POST</b> <code>/v1/qr/validate</code></li></ul></div>
+          <div><h3>Discover options</h3><ul><li><b>GET</b> <code>/v1/styles</code></li><li><b>GET</b> <code>/v1/presets</code></li><li><b>GET</b> <code>/v1/formats</code></li></ul></div>
+        </div>
+      </div>
+    </section>
+    <section class="divider" id="workflows" aria-labelledby="workflow-title">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow">Tools and automation</p>
+          <h2 id="workflow-title">From records to QR codes</h2>
+          <p>Download a workflow JSON file and import it into n8n. Select a Header Auth credential for <code>X-RapidAPI-Key</code>. Start with a single record.</p>
+          <a class="text-link" href="https://github.com/BillionaireGiddyz/qrkuest-examples/tree/main/workflows">Download n8n Workflows <svg aria-hidden="true" class="icon"><use href="#forward"/></svg></a>
+          <h3>Prefer Postman?</h3>
+          <p>Import the collection and <a href="https://raw.githubusercontent.com/BillionaireGiddyz/qrkuest-examples/main/postman/QRKuest.postman_environment.json">blank environment</a>. Inspect saved responses before sending requests. Keep your key local and unshared.</p>
+          <a class="text-link" href="https://raw.githubusercontent.com/BillionaireGiddyz/qrkuest-examples/main/postman/QRKuest.postman_collection.json"><svg aria-hidden="true" class="icon"><use href="#download"/></svg> Import Postman Collection</a>
+        </div>
+        <ul class="flow-list">
+          <li><div><h3>Link tickets to check-in</h3><p>Make a code for each ticket URL. Your check-in system handles entry.</p></div><a href="https://raw.githubusercontent.com/BillionaireGiddyz/qrkuest-examples/main/workflows/n8n/event-tickets.json" download="event-tickets.json" aria-label="Download Link tickets to check-in workflow JSON"><svg aria-hidden="true" class="icon"><use href="#download"/></svg> JSON</a></li>
+          <li><div><h3>Issue certificates</h3><p>Send readers to a public page in your certificate registry.</p></div><a href="https://raw.githubusercontent.com/BillionaireGiddyz/qrkuest-examples/main/workflows/n8n/certificates.json" download="certificates.json" aria-label="Download Issue certificates workflow JSON"><svg aria-hidden="true" class="icon"><use href="#download"/></svg> JSON</a></li>
+          <li><div><h3>Create digital business cards</h3><p>Share a contact as a vCard that a phone can save.</p></div><a href="https://raw.githubusercontent.com/BillionaireGiddyz/qrkuest-examples/main/workflows/n8n/digital-business-cards.json" download="digital-business-cards.json" aria-label="Download Create digital business cards workflow JSON"><svg aria-hidden="true" class="icon"><use href="#download"/></svg> JSON</a></li>
+          <li><div><h3>Label inventory</h3><p>Turn asset records into scannable labels.</p></div><a href="https://raw.githubusercontent.com/BillionaireGiddyz/qrkuest-examples/main/workflows/n8n/inventory-labels.json" download="inventory-labels.json" aria-label="Download Label inventory workflow JSON"><svg aria-hidden="true" class="icon"><use href="#download"/></svg> JSON</a></li>
+          <li><div><h3>Process a Google Sheets queue</h3><p>Save codes to a Drive folder and write file IDs back to the sheet.</p></div><a href="https://raw.githubusercontent.com/BillionaireGiddyz/qrkuest-examples/main/workflows/n8n/google-sheets-qr.json" download="google-sheets-qr.json" aria-label="Download Process a Google Sheets queue workflow JSON"><svg aria-hidden="true" class="icon"><use href="#download"/></svg> JSON</a></li>
+        </ul>
+      </div>
+    </section>
+    <section class="divider" id="pricing" aria-labelledby="price-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="eyebrow">Pricing</p><h2 id="price-title">Hard monthly limits</h2><p>Prices in USD. No paid request overages. Transfer charges can apply separately.</p></div>
+          <a class="button" href="https://rapidapi.com/BillionaireGiddyz/api/custom-qr-code-generator-with-logo-qrkuest1/pricing">See RapidAPI plans <svg aria-hidden="true" class="icon"><use href="#forward"/></svg></a>
+        </div>
+        <p class="table-tip">Scroll the table sideways to compare all limits.</p>
+        <div class="table-frame" role="region" aria-label="Compare all four subscription plans" tabindex="0">
+          <table>
+            <caption>Monthly allowances and per-request limits</caption>
+            <thead><tr><th scope="col">Plan</th><th scope="col">Monthly</th><th scope="col">Generations</th><th scope="col">Scans</th><th scope="col">Total requests</th><th scope="col">Max side</th><th scope="col">PDF</th><th scope="col">Rate</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">BASIC</th><td class="price">$0</td><td>100</td><td>100</td><td>300</td><td>1024 px</td><td>No</td><td>1/sec</td></tr>
+            <tr><th scope="row">PRO</th><td class="price">$6.99</td><td>1,500</td><td>1,500</td><td>4,500</td><td>2048 px</td><td>Yes</td><td>1/sec</td></tr>
+            <tr><th scope="row">ULTRA</th><td class="price">$14.99</td><td>5,000</td><td>5,000</td><td>15,000</td><td>4096 px</td><td>Yes</td><td>15/min</td></tr>
+            <tr><th scope="row">MEGA</th><td class="price">$39.99</td><td>20,000</td><td>20,000</td><td>60,000</td><td>4096 px</td><td>Yes</td><td>15/min</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="fineprint">
+          <p><strong>How calls count.</strong> Each call uses a Request. Generating a file uses one Generation and includes verification. Decode and validate share Scans. Monthly access stops when an applicable quota is exhausted.</p>
+          <p><strong>Transfer fees.</strong> RapidAPI includes 10 GB per subscription per billing cycle. Consumers pay $1 per additional GB, prorated. Check your current terms and payment requirements before subscribing.</p>
+        </div>
+      </div>
+    </section>
+    <section class="divider" id="faq" aria-labelledby="faq-title">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow">FAQ</p>
+          <h2 id="faq-title">Before you ship</h2>
+          <p>Need help with a request? Include the endpoint, status and UTC time. Omit keys, payloads and images.</p>
+          <a href="mailto:QRKUESTSUPPORT@GMAIL.COM">QRKUESTSUPPORT@GMAIL.COM</a>
+        </div>
+        <div class="questions">
+          <details open><summary>Will my QR codes expire?</summary><p>Static codes contain the original data directly. They have no QRKuest redirect, tracking or service expiry. A website or external destination still depends on its owner.</p></details>
+          <details><summary>How is readability checked?</summary><p>QRKuest decodes the finished output and compares its bytes to your intended content. SVG and PDF are rasterized for the check. Always test a physical proof at the final size. A digital scan cannot certify a printed label or a destination’s safety.</p></details>
+          <details><summary>How do I add a logo?</summary><p>Send a PNG, JPEG or WebP up to 1 MiB and 2048 px per side as <code>logo_base64</code>. Omit the data URI prefix. The service selects error correction H. Try the <a href="https://github.com/BillionaireGiddyz/qrkuest-examples/blob/main/tutorials/python-quickstart.md">Python logo tutorial</a>.</p></details>
+          <details><summary>What does a false validation mean?</summary><p>HTTP 200 with <code>verified</code> set to false means the QR was unreadable or the expected text differed. The decode endpoint can return the actual text. Treat decoded data as untrusted.</p></details>
+          <details><summary>When should I retry?</summary><p>On 429 check the rate window and monthly counters. Send one request at a time, at least one second apart on BASIC and PRO or four seconds apart on ULTRA and MEGA. For 503 or a timeout, check usage before retrying. A failed attempt can count.</p></details>
+          <details id="privacy"><summary>How is my data handled?</summary><p>The QR application processes files in memory without a customer image archive. RapidAPI handles requests and responses and can keep detailed logs. Use non-sensitive inputs. Anyone with a copy can read a static code. Keep keys on a trusted server and review <a href="https://github.com/BillionaireGiddyz/qrkuest-examples/blob/main/SECURITY.md">security guidance</a>.</p></details>
+        </div>
+      </div>
+    </section>
+    <section class="resources divider" aria-labelledby="guides-title">
+      <div class="wrap"><h2 id="guides-title">Developer guides</h2>
+        <div class="links"><a href="guides/quickstart.pdf">Quickstart PDF <svg aria-hidden="true" class="icon"><use href="#download"/></svg></a><a href="guides/business.pdf">Business uses PDF <svg aria-hidden="true" class="icon"><use href="#download"/></svg></a><a href="guides/verification.pdf">Verification PDF <svg aria-hidden="true" class="icon"><use href="#download"/></svg></a><a href="guides/automation.pdf">Automation PDF <svg aria-hidden="true" class="icon"><use href="#download"/></svg></a><a href="https://github.com/BillionaireGiddyz/qrkuest-examples/tree/main/tutorials">All tutorials <svg aria-hidden="true" class="icon"><use href="#forward"/></svg></a></div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><strong>Kuest APIs · Powering what developers build.</strong>
+    <div class="links"><a href="https://github.com/BillionaireGiddyz/qrkuest-examples">GitHub</a><a href="https://rapidapi.com/BillionaireGiddyz/api/custom-qr-code-generator-with-logo-qrkuest1">RapidAPI</a><a href="#privacy">Privacy</a><a href="mailto:QRKUESTSUPPORT@GMAIL.COM">Support</a></div>
+  </div></footer>
+  <div class="toast" role="status" aria-live="polite"></div>
+  <dialog aria-labelledby="manual-title">
+    <h2 id="manual-title">Copy manually</h2>
+    <p>Clipboard access is unavailable. Select and copy the text below.</p>
+    <textarea readonly rows="8" aria-label="Text to copy"></textarea>
+    <button class="button" id="close">Done</button>
+  </dialog>
+</body>
+</html>
