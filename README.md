@@ -8,7 +8,7 @@
 
 Generate a branded QR code, download it as PNG or SVG, and check that it opens the exact URL you intended. QRKuest creates static codes with your content embedded directly. Every generated file must pass a digital scan before delivery.
 
-[**Get Your Free API Key**](https://rapidapi.com/BillionaireGiddyz/api/custom-qr-code-generator-with-logo-qrkuest1/pricing) · [**Explore QRKuest on RapidAPI**](https://rapidapi.com/BillionaireGiddyz/api/custom-qr-code-generator-with-logo-qrkuest1) · [**Browse Code Examples**](examples/README.md)
+[**Get Your Free API Key**](https://rapidapi.com/BillionaireGiddyz/api/custom-qr-code-generator-with-logo-qrkuest1/pricing) · [**Explore QRKuest on RapidAPI**](https://rapidapi.com/BillionaireGiddyz/api/custom-qr-code-generator-with-logo-qrkuest1) · [**Browse the Developer Guide**](https://billionairegiddyz.github.io/qrkuest-examples/) · [**View Integration Examples**](examples/README.md)
 
 ![QRKuest API examples for developers](docs/assets/banner.png)
 
@@ -196,7 +196,7 @@ Monthly prices in USD. Review the [current RapidAPI pricing and terms](https://r
 
 Import the [Postman collection](postman/QRKuest.postman_collection.json) and [blank environment](postman/QRKuest.postman_environment.json). Choose the environment, confirm the host shown in the listing and set the key as a local, unshared value. Inspect saved examples before sending a single request.
 
-[Download n8n Workflows](workflows/n8n/) and import one JSON file into n8n. Select a Header Auth credential for `X-RapidAPI-Key`. Review the manual trigger and the destination before starting with a single sample. Each generated QR uses quota.
+[Browse n8n Templates](workflows/n8n/) and import one JSON file into n8n. Select a Header Auth credential for `X-RapidAPI-Key`. Review the manual trigger and the destination before starting with a single sample. Each generated QR uses quota.
 
 | Workflow | What you get |
 | --- | --- |
