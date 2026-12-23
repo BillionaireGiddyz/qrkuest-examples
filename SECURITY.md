@@ -1,6 +1,6 @@
 # Security and responsible use
 
-Report a suspected security issue privately to [QRKUESTSUPPORT@GMAIL.COM](mailto:QRKUESTSUPPORT@GMAIL.COM). Use a short subject that names the affected example. Include the language and version, endpoint, approximate UTC time, HTTP status and a minimal reproduction with synthetic data. Describe the impact and what you expected to happen.
+Report a suspected security issue privately to [Kuestapi@gmail.com](mailto:Kuestapi@gmail.com). Use a short subject that names the affected example. Include the language and version, endpoint, approximate UTC time, HTTP status and a minimal reproduction with synthetic data. Describe the impact and what you expected to happen.
 
 Keep keys, request and response bodies, customer images, personal data, account identifiers and payment details out of reports. Do not open a public issue containing security-sensitive information. If a key was exposed, rotate it in the affected RapidAPI application, update authorized integrations and review quota usage and billing.
 

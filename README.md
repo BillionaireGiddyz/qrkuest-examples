@@ -226,6 +226,6 @@ All five clients ran 20 examples each against a controlled local API. The checks
 
 ## Support
 
-Email [QRKUESTSUPPORT@GMAIL.COM](mailto:QRKUESTSUPPORT@GMAIL.COM) with the endpoint, HTTP status and approximate UTC time. Omit keys, images and private data. See [security reporting](SECURITY.md) and [how to contribute](CONTRIBUTING.md).
+Email [Kuestapi@gmail.com](mailto:Kuestapi@gmail.com) with the endpoint, HTTP status and approximate UTC time. Omit keys, images and private data. See [security reporting](SECURITY.md) and [how to contribute](CONTRIBUTING.md).
 
 The [MIT license](LICENSE) covers original example code only. Branding, artwork, the service and its backend are excluded.

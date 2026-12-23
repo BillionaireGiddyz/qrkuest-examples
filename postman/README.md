@@ -58,4 +58,4 @@ Check the current plan in RapidAPI. [Bandwidth is billed separately](https://doc
 | 429 | Check the current rate window and all three monthly counters before trying again. |
 | Timeout, 503 or 504 | Check billing and usage first. Wait for any Retry-After interval and avoid automatic retries. |
 
-For support, send only the operation, HTTP status and UTC time to QRKUESTSUPPORT@GMAIL.COM. Keep credentials and payloads private.
+For support, send only the operation, HTTP status and UTC time to [Kuestapi@gmail.com](mailto:Kuestapi@gmail.com). Keep credentials and payloads private.

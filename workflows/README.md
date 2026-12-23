@@ -43,7 +43,7 @@ Each item uses one generation and one total request. The finished-file check is 
 
 BASIC has 100 generations, 100 scans and 300 total requests per monthly cycle, one request per second, up to 1024 px and no PDF. PRO permits one request per second. ULTRA and MEGA permit 15 per minute. All plans use monthly hard limits. [RapidAPI bandwidth](https://docs.rapidapi.com/docs/connecting-to-an-api#bandwidth-platform-fee) is separate, with 10 GB per subscription cycle included and $1/GB prorated after that. Check your current terms before sending.
 
-Treat URLs, contact information, Base64 and image files as readable data. Use synthetic inputs first. The templates request no retained execution data. Check instance retention, manual execution settings, pinning and Google permissions separately. Store sensitive access checks on your server. For support, contact QRKUESTSUPPORT@GMAIL.COM with only the workflow name, UTC time and HTTP status.
+Treat URLs, contact information, Base64 and image files as readable data. Use synthetic inputs first. The templates request no retained execution data. Check instance retention, manual execution settings, pinning and Google permissions separately. Store sensitive access checks on your server. For support, contact [Kuestapi@gmail.com](mailto:Kuestapi@gmail.com) with only the workflow name, UTC time and HTTP status.
 
 ## Verification scope
 
