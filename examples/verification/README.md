@@ -12,6 +12,8 @@ Both 512 px PNGs passed QRKuest’s digital check against their **own** generati
 
 ## Explore without an API key
 
+[Switch the expected workshop](https://kuestapis.pages.dev/verification) or [open the side-by-side image](comparison.png). Both use the same two sample QR codes.
+
 Read [the captured validation responses](results.json). The first letter identifies the image, the second the expected workshop. All four comparisons returned HTTP 200 locally through the QRKuest API. Processing times are observations from that run and vary.
 
 | Image | Expected A | Expected B |
