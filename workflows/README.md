@@ -2,7 +2,7 @@
 
 [QRKuest developer guide](https://kuestapis.pages.dev/#workflows)
 
-Create PNG files from a short list of records. Each template starts with a **Manual Trigger** and runs one item at a time. To try the smallest example, start with [certificate verification](n8n/certificates.json). It needs only a RapidAPI credential.
+Generate PNG files or compare an existing QR with a trusted reference. Each template starts with a **Manual Trigger** and runs one item at a time. To try the smallest example, start with [certificate verification](n8n/certificates.json). It needs only a RapidAPI credential.
 
 | Workflow | Input | Output | Calls with the included data |
 |---|---|---|---:|
@@ -11,10 +11,11 @@ Create PNG files from a short list of records. Each template starts with a **Man
 | [Digital business cards](n8n/digital-business-cards.json) | Public name, phone, email and organization | One 768 px vCard PNG | 1 |
 | [Inventory labels](n8n/inventory-labels.json) | Stock codes and item URLs | Two 512 px classic PNGs | 2 |
 | [Google Sheets to Drive](n8n/google-sheets-qr.json) | [Sample queue](n8n/queue.csv) with two READY rows | Two 768 px professional PNGs in your folder and file IDs in the sheet | 2 |
+| [Quality control before document delivery](n8n/qr-before-delivery.json) | One selected record from the [quality sheet](n8n/quality-check.csv) | MATCH or REVIEW written to the selected row | 1 per run |
 
-All examples fit BASIC. The first four end in **Download PNGs**. They do not send email, publish files or require Google access. The Sheets workflow writes to Google Drive and updates a sheet you select.
+All examples fit BASIC. The first four end in **Download PNGs**. They do not send email, publish files or require Google access. Sheets to Drive writes to Google Drive and updates a sheet you select. For the sixth workflow use the [separate quality-control guide](n8n/qr-before-delivery.md). It reads and updates a dedicated sheet and calls validation only.
 
-## Import and connect
+## Import and connect the five generation workflows
 
 1. Download one workflow JSON file. In n8n create a workflow and use **Import from File**. Use a current installation with the built-in Code, HTTP Request, Wait, Loop Over Items and Convert to File nodes.
 2. Open [QRKuest API on RapidAPI](https://kuestapis.pages.dev/rapidapi). Review the plan and remaining balances. Check that the request URL and `X-RapidAPI-Host` in the snippet both use `custom-qr-code-generator-with-logo-qrkuest1.p.rapidapi.com`. Stop if they differ from the imported **Generate QR** node.
@@ -41,7 +42,7 @@ The workflow reads the queue, skips `HOLD` and `SAVED`, and rejects duplicate ID
 
 ## Limits and privacy
 
-Each item uses one generation and one total request. The finished-file check is included. These templates make no scan calls. A five-second Wait runs before each HTTP request, including the first. Automatic retries and redirects are off. Keep one execution active across all five templates.
+Each generated image uses one generation and one total request, including the finished-file check. Quality control instead uses one scan and one request for an existing image. A five-second Wait runs before each QRKuest request, including the first. Automatic retries and redirects are off. Keep one execution active across all six templates.
 
 BASIC has 100 generations, 100 scans and 300 total requests per monthly cycle, one request per second, up to 1024 px and no PDF. PRO permits one request per second. ULTRA and MEGA permit 15 per minute. All plans use monthly hard limits. [RapidAPI bandwidth](https://docs.rapidapi.com/docs/connecting-to-an-api#bandwidth-platform-fee) is separate, with 10 GB per subscription cycle included and $1/GB prorated after that. Check your current terms before sending.
 

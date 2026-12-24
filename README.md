@@ -6,13 +6,29 @@
 
 **Kuest APIs · Powering what developers build.**
 
-Generate a branded QR code, download it as PNG or SVG, and check that it opens the exact URL you intended. QRKuest creates static codes with your content embedded directly. Every generated file must pass a digital scan before delivery.
+Generate branded QR codes with logos, colors and gradients. QRKuest checks each rendered file against the input and embeds your content directly in a static code. You can also compare existing QR images against the exact text or URL your application expects.
 
 [**Explore QRKuest**](https://kuestapis.pages.dev/) · [**Get Your Free API Key**](https://rapidapi.com/BillionaireGiddyz/api/custom-qr-code-generator-with-logo-qrkuest1/pricing) · [**Browse the Developer Guide**](https://kuestapis.pages.dev/#examples) · [**View Integration Examples**](examples/README.md)
 
 ![QRKuest API examples for developers](docs/assets/banner.png)
 
 [**Download n8n Workflows**](workflows/n8n/) · [**Import Postman Collection**](postman/QRKuest.postman_collection.json) · [Design gallery](#design-gallery) · [Plans and limits](#plans-and-limits)
+
+## A QR code can scan perfectly and still be wrong.
+
+Your booking record says **Workshop A**. Both images below are readable. Only the first contains the registration link for that record.
+
+| Match · Workshop A | Mismatch · Workshop B |
+| :---: | :---: |
+| <img src="examples/verification/correct-qr.png" width="210" alt="Workshop A QR code"> | <img src="examples/verification/swapped-qr.png" width="210" alt="Workshop B QR code"> |
+| `https://example.org/workshop-a` | `https://example.org/workshop-b` |
+| HTTP 200 · `verified: true` | HTTP 200 · `verified: false` |
+
+Give `POST /v1/qr/validate` a PNG, JPEG or WebP as `image_base64` and the booking URL as `expected_data`. A false result means the QR differs or cannot be read. Hold the image for review. You can keep your existing QR generator and add this check before sending tickets, certificates or labels.
+
+The comparison uses the reference you supply. It does not check URL safety, validate a whole document or guarantee a physical scan.
+
+[**Try the interactive demo**](https://kuestapis.pages.dev/verification) · [**Compare the two samples**](examples/verification/) · [Python, Node.js and cURL](examples/verification/#try-one-live-comparison) · [n8n quality control](workflows/n8n/qr-before-delivery.md)
 
 ## Make your first QR code
 
@@ -205,6 +221,7 @@ Import the [Postman collection](postman/QRKuest.postman_collection.json) and [bl
 | [Certificates](workflows/n8n/certificates.json) | Point readers to your certificate verification page. |
 | [Digital business cards](workflows/n8n/digital-business-cards.json) | Turn sample contact details into vCard codes. |
 | [Inventory labels](workflows/n8n/inventory-labels.json) | Generate scannable codes for inventory records. |
+| [Quality control before document delivery](workflows/n8n/qr-before-delivery.md) | Compare an existing PNG with a Google Sheets record and flag differences for review. One scan and one request per comparison. |
 
 ## Error handling
 

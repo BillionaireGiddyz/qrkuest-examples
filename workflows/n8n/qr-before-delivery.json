@@ -1,0 +1,515 @@
+{
+  "name": "QR Code Quality Control Before Document Delivery",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "e003a4ce-c1e4-57c1-b1ad-d6cace51226a",
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        350
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"spreadsheetId\": \"\",\n  \"recordId\": \"QR-101\"\n}",
+        "options": {}
+      },
+      "id": "5e48338f-5e4d-5a70-9a8c-f28af1d22783",
+      "name": "Select one record",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        350
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const { spreadsheetId, recordId } = $input.first().json;\nif (typeof spreadsheetId !== 'string' || !/^[A-Za-z0-9_-]{12,256}$/.test(spreadsheetId)) {\n  throw new Error('Set spreadsheetId to the ID of your dedicated quality sheet.');\n}\nif (typeof recordId !== 'string' || !/^[A-Za-z][A-Za-z0-9_-]{0,47}$/.test(recordId)) {\n  throw new Error('Choose a record ID such as QR-101.');\n}\nreturn [{ json: { spreadsheetId, recordId } }];"
+      },
+      "id": "d5cce1f2-e40f-5278-b04b-9fd6036bea92",
+      "name": "Check selection",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        350
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "resource": "sheet",
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Check selection').first().json.spreadsheetId }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Quality"
+        },
+        "options": {}
+      },
+      "id": "35b493c6-c904-5de7-a885-510025d1145a",
+      "name": "Read quality sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        660,
+        350
+      ],
+      "retryOnFail": false,
+      "onError": "stopWorkflow",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const selected = $('Check selection').first().json.recordId;\nconst rows = $input.all().map(item => item.json);\nconst matches = rows.filter(row => typeof row.id === 'string' && row.id.trim().toLowerCase() === selected.toLowerCase());\nif (matches.length !== 1 || matches[0].id !== selected || matches[0].status !== 'READY') {\n  throw new Error('Select one unique READY record. Check for duplicate IDs or a prior result.');\n}\nconst { id, expected_url: expected_data, image_base64 } = matches[0];\nif (typeof expected_data !== 'string' || expected_data.length > 2048 ||\n    !/^https:\\/\\/[A-Za-z0-9.-]+(?:[/?#][^\\s\\\\]*)?$/.test(expected_data)) {\n  throw new Error('Use the original HTTPS destination. Do not derive it from the image.');\n}\nif (typeof image_base64 !== 'string' || image_base64.length < 40 || image_base64.length > 50000 ||\n    image_base64.length % 4 !== 0 || !/^iVBORw0KGgo[A-Za-z0-9+/]*={0,2}$/.test(image_base64)) {\n  throw new Error('Use a small PNG as plain Base64 in one cell.');\n}\nreturn [{ json: { id, payload: { expected_data, image_base64 } } }];"
+      },
+      "id": "58c80bc5-fc38-563b-904f-09846b533dfa",
+      "name": "Pair QR with reference",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        350
+      ]
+    },
+    {
+      "parameters": {
+        "resume": "timeInterval",
+        "amount": 5,
+        "unit": "seconds"
+      },
+      "id": "ddaff0c8-27a5-5583-bf12-9a36088b4d64",
+      "name": "Pace one scan",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1100,
+        350
+      ],
+      "webhookId": "cf741464-a223-53f3-9811-f55da02fe72c"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://custom-qr-code-generator-with-logo-qrkuest1.p.rapidapi.com/v1/qr/validate",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-RapidAPI-Host",
+              "value": "custom-qr-code-generator-with-logo-qrkuest1.p.rapidapi.com"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.payload }}",
+        "options": {
+          "timeout": 90000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "f201a925-0f99-59d3-ab98-77a4b098adbf",
+      "name": "Validate QR",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1320,
+        350
+      ],
+      "retryOnFail": false,
+      "onError": "stopWorkflow",
+      "notes": "Select a Header Auth credential named QRKuest with header X-RapidAPI-Key. Keep the key in Credentials."
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const status = $json.statusCode;\nif (status !== 200) {\n  const hint = {\n    401: 'Check the Header Auth credential.',\n    403: 'Check subscription access.',\n    413: 'Check image dimensions and size.',\n    415: 'Use a PNG image.',\n    422: 'Check the image and reference.',\n    429: 'Check scan and request balances and reset times.'\n  }[status] || 'Check service status and usage.';\n  throw new Error('QR check failed. Hold delivery. ' + hint);\n}\nif (typeof $json.body?.verified !== 'boolean') {\n  throw new Error('Missing or malformed result. Hold delivery and check usage.');\n}\nconst id = $('Pair QR with reference').first().json.id;\nconst verified = $json.body.verified;\nreturn { json: { id, verified, status: verified ? 'MATCH' : 'REVIEW' } };"
+      },
+      "id": "c793e255-3647-5eb0-9da3-1cf2297b3068",
+      "name": "Require a boolean",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1540,
+        350
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "resource": "sheet",
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Check selection').first().json.spreadsheetId }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Quality"
+        },
+        "options": {},
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $json.id }}",
+            "status": "={{ $json.status }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "expected_url",
+              "displayName": "expected_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "image_base64",
+              "displayName": "image_base64",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "id": "425cc514-00cf-5846-bca8-b2d5215981a3",
+      "name": "Record outcome",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        1760,
+        350
+      ],
+      "retryOnFail": false,
+      "onError": "stopWorkflow",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const decision = $('Require a boolean').first().json;\nif ($json.id !== decision.id || $json.status !== decision.status) {\n  throw new Error('Sheet update unconfirmed. Keep the file on hold and reconcile the result.');\n}\nreturn { json: decision };"
+      },
+      "id": "493595c1-67f8-59dd-8e40-10630e8eb7ad",
+      "name": "Confirm sheet write",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1980,
+        350
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "bf581e94-b086-5835-8182-ccb001dc7361",
+              "leftValue": "={{ $json.verified }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "df6e9e90-8da8-517a-a2e9-8f5431fb0eae",
+      "name": "Content matches?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2200,
+        350
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "if ($json.verified !== true || $json.status !== 'MATCH') throw new Error('Hold delivery.');\nreturn { json: { id: $json.id, status: 'MATCH', next: 'Continue with the remaining document checks.' } };"
+      },
+      "id": "8ab9174d-1db6-5950-b6c1-74787ced8d99",
+      "name": "Continue to your checks",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2440,
+        225
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "return { json: { id: $json.id, status: 'REVIEW', next: 'Hold delivery. Check for an unreadable or swapped QR image.' } };"
+      },
+      "id": "61e132f9-731e-5435-96ac-5c5daa53a664",
+      "name": "Flag for manual review",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2440,
+        495
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 1. Prepare the synthetic records\nImport quality-check.csv into a restricted **Quality** tab. Keep id, expected_url, image_base64 and status as text. Select one READY record and the spreadsheet ID in **Select one record**.\n\nConnect your Google Sheets credential to the read and update nodes. Keep the sheet unchanged during each run.",
+        "width": 720,
+        "height": 310,
+        "color": 5
+      },
+      "id": "6e32e317-dec2-5965-8416-57cf0a57f270",
+      "name": "Start here",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -35
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 2. Compare a small PNG against the expected URL\nSet Header Auth on **Validate QR** with X-RapidAPI-Key. Keep the subscriber key in n8n Credentials only.\n\nOne run uses one scan and one request. No automatic retries. Use only a single run at a time. This example takes one QR image from a cell. No PDF extraction.",
+        "width": 750,
+        "height": 310,
+        "color": 4
+      },
+      "id": "fc77f724-61e0-55e6-8f21-8723e38af8e7",
+      "name": "Check usage",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        820,
+        -35
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 3. Hold any unconfirmed result\nQR-101 should give MATCH. QR-102 should give REVIEW. Each writes status by id. Only a confirmed MATCH can reach the next checks.\n\nA QR result alone cannot authorize delivery. No files or messages are sent. Reconcile errors before another run.",
+        "width": 750,
+        "height": 270,
+        "color": 3
+      },
+      "id": "d89134b4-bcda-542e-b116-129fcfa1120e",
+      "name": "Read the result",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1700,
+        -100
+      ]
+    }
+  ],
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Select one record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Select one record": {
+      "main": [
+        [
+          {
+            "node": "Check selection",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check selection": {
+      "main": [
+        [
+          {
+            "node": "Read quality sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read quality sheet": {
+      "main": [
+        [
+          {
+            "node": "Pair QR with reference",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pair QR with reference": {
+      "main": [
+        [
+          {
+            "node": "Pace one scan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pace one scan": {
+      "main": [
+        [
+          {
+            "node": "Validate QR",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate QR": {
+      "main": [
+        [
+          {
+            "node": "Require a boolean",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Require a boolean": {
+      "main": [
+        [
+          {
+            "node": "Record outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Record outcome": {
+      "main": [
+        [
+          {
+            "node": "Confirm sheet write",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Confirm sheet write": {
+      "main": [
+        [
+          {
+            "node": "Content matches?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Content matches?": {
+      "main": [
+        [
+          {
+            "node": "Continue to your checks",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Flag for manual review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "saveExecutionProgress": false,
+    "saveManualExecutions": false
+  },
+  "pinData": {}
+}
